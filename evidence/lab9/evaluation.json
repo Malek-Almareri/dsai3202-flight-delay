@@ -1,0 +1,109 @@
+{
+  "models": {
+    "baseline_features": [
+      "carrier",
+      "origin",
+      "dest",
+      "dep_hour",
+      "day_of_week",
+      "distance"
+    ],
+    "candidate_features": [
+      "carrier",
+      "origin",
+      "dest",
+      "route",
+      "dep_hour",
+      "arr_hour",
+      "day_of_week",
+      "distance",
+      "sched_elapsed_min",
+      "is_weekend",
+      "origin_sched_flights_hour",
+      "origin_delay_rate_7d",
+      "carrier_delay_rate_7d",
+      "route_delay_rate_7d"
+    ]
+  },
+  "rows_in_table": 3944915,
+  "test": {
+    "flight_key_sha256": "b487bb703ac87de48b6b1a231fc446236514d575e4703f5e79d9765b57818985",
+    "baseline": {
+      "rows": 581836,
+      "delay_rate": 0.2390295547198867,
+      "pr_auc": 0.36747349691271936,
+      "roc_auc": 0.6531502608957955,
+      "threshold": 0.20516,
+      "precision": 0.33287105708508696,
+      "recall": 0.5954154562972763,
+      "f1": 0.42701594709226626,
+      "flagged_share": 0.4275586247671165,
+      "mean_score": 0.2028325695539304
+    },
+    "candidate": {
+      "rows": 581836,
+      "delay_rate": 0.2390295547198867,
+      "pr_auc": 0.4021564367355703,
+      "roc_auc": 0.674546202291317,
+      "threshold": 0.193895,
+      "precision": 0.3350306250461221,
+      "recall": 0.6528804394719434,
+      "f1": 0.44282314384924504,
+      "flagged_share": 0.4658013598333551,
+      "mean_score": 0.21162499762182657
+    },
+    "pr_auc_gain": 0.03468293982285092
+  },
+  "deploy": {
+    "flight_key_sha256": "74c31354f3a98ef572a003920c1c808537e0fa7f25765b373c55ad1346dea884",
+    "baseline": {
+      "rows": 605705,
+      "delay_rate": 0.2345828414822397,
+      "pr_auc": 0.34274771800366327,
+      "roc_auc": 0.6436457021882924,
+      "threshold": 0.20516,
+      "precision": 0.3192333925955743,
+      "recall": 0.6027954507066043,
+      "f1": 0.41741088289833744,
+      "flagged_share": 0.44295325282109277,
+      "mean_score": 0.2062560602572088
+    },
+    "candidate": {
+      "rows": 605705,
+      "delay_rate": 0.2345828414822397,
+      "pr_auc": 0.3808905300990757,
+      "roc_auc": 0.6690324803729009,
+      "threshold": 0.193895,
+      "precision": 0.32824058217666563,
+      "recall": 0.6542565170880018,
+      "f1": 0.43715862412738277,
+      "flagged_share": 0.4675758001007091,
+      "mean_score": 0.21447057606361658
+    },
+    "pr_auc_gain": 0.038142812095412426
+  },
+  "hypothesis": {
+    "rule": "gain >= 0.05 supports; gain < 0.02 refutes; in between is partial support",
+    "holdout": "test (June 2022)",
+    "pr_auc_gain": 0.03468293982285092,
+    "bootstrap_95_interval": [
+      0.024574931293123176,
+      0.04333899789313599
+    ],
+    "bootstrap_resamples": 200,
+    "blocks": 30,
+    "outcome": "partial support"
+  },
+  "single_row_latency_in_process": {
+    "baseline": {
+      "p50_ms": 4.946875000314321,
+      "p95_ms": 5.225889099915548,
+      "p99_ms": 5.902036019951992
+    },
+    "candidate": {
+      "p50_ms": 15.19293149999612,
+      "p95_ms": 16.52529700015748,
+      "p99_ms": 16.88942907029286
+    }
+  }
+}
