@@ -1,0 +1,6 @@
+$schema: https://azuremlschemas.azureedge.net/latest/environment.schema.json
+name: flight-train-env
+version: 1
+image: mcr.microsoft.com/azureml/openmpi4.1.0-ubuntu22.04
+conda_file: conda.yml
+description: scikit-learn 1.5.2, pandas 2.2.3, pyarrow 17.0.0, MLflow 2.17.2 for the flight delay training job

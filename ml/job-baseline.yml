@@ -1,0 +1,41 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+display_name: baseline-logreg
+experiment_name: flights-phase2
+description: Phase 2 training job. Candidate by default; the baseline and the sweeps change inputs with --set.
+code: .
+command: >-
+  python train.py
+  --data ${{inputs.data}}
+  --model ${{inputs.model}}
+  --features ${{inputs.features}}
+  --excluded_features ${{inputs.excluded_features}}
+  --feature_set ${{inputs.feature_set}}
+  --data_asset ${{inputs.data_asset}}
+  --seed ${{inputs.seed}}
+  --C ${{inputs.C}}
+  --learning_rate ${{inputs.learning_rate}}
+  --max_iter ${{inputs.max_iter}}
+  --max_leaf_nodes ${{inputs.max_leaf_nodes}}
+  --l2 ${{inputs.l2}}
+  --min_samples_leaf ${{inputs.min_samples_leaf}}
+  --git_commit ${{inputs.git_commit}}
+inputs:
+  data:
+    type: uri_folder
+    path: azureml:flight-features:1
+  model: logreg
+  features: carrier,origin,dest,dep_hour,day_of_week,distance
+  excluded_features: arr_hour,carrier_delay_rate_7d,is_weekend,month,origin_delay_rate_7d,origin_sched_flights_hour,route,route_delay_rate_7d,sched_elapsed_min
+  feature_set: flight_features:2
+  data_asset: flight-features:1
+  seed: 42
+  C: 1.0
+  learning_rate: 0.1
+  max_iter: 200
+  max_leaf_nodes: 31
+  l2: 0.0
+  min_samples_leaf: 20
+  git_commit: unknown
+environment: azureml:flight-train-env:1
+identity:
+  type: user_identity
