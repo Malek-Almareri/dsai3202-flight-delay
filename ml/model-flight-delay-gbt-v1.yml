@@ -1,0 +1,32 @@
+$schema: https://azuremlschemas.azureedge.net/latest/model.schema.json
+name: flight-delay-gbt
+version: 1
+type: mlflow_model
+path: azureml://jobs/jovial_rail_bkwsdkttcf/outputs/artifacts/paths/model/
+description: "Flight arrival delay (ArrDel15) model, scored two hours before departure. Whole fitted pipeline: preprocessing + model."
+tags:
+  project: "dsai3202-flight-delay"
+  stage: "candidate"
+  model_family: "gradient-boosted trees (HistGradientBoostingClassifier)"
+  trained_by_job: "jovial_rail_bkwsdkttcf"
+  git_commit: "22c8964"
+  data_asset: "flight-features:1"
+  data_sha256: "10f304d896e5140bbe9b15ac24e955ee62e7854344c65c8dd39b463c4caae217"
+  feature_set: "flight_features:2"
+  features: "carrier,origin,dest,route,dep_hour,arr_hour,day_of_week,distance,sched_elapsed_min,is_weekend,origin_sched_flights_hour,origin_delay_rate_7d,carrier_delay_rate_7d,route_delay_rate_7d"
+  excluded_features: "month"
+  split_rule: "utc-day-chronological: train Jan-Apr, validation May, test Jun, deploy Jul 2022 (column data_split)"
+  trained_on: "train split only (Jan-Apr 2022)"
+  train_rows: "2167998"
+  seed: "42"
+  hyperparameters: "learning_rate=0.1, max_iter=200, max_leaf_nodes=15, l2=0.0, min_samples_leaf=20"
+  sklearn_version: "1.5.2"
+  val_pr_auc: "0.3708"
+  val_roc_auc: "0.6809"
+  val_f1: "0.4167"
+  val_threshold: "0.193895"
+  val_noskill_pr_auc: "0.2103"
+  test_scored_at_registration: "no"
+  limitations: "Jan-Jul 2022 only; no weather; completed flights only (cancelled and diverted excluded); no same-day delay history; clock times are local, no time zones"
+properties:
+  training_job: "jovial_rail_bkwsdkttcf"

@@ -1,0 +1,33 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+display_name: final-holdout-evaluation
+experiment_name: flights-phase2-eval
+description: The one final evaluation of the baseline and the selected candidate on the untouched test month. Nothing is tuned with it.
+code: .
+command: >-
+  python evaluate.py
+  --data ${{inputs.data}}
+  --baseline ${{inputs.baseline}}
+  --candidate ${{inputs.candidate}}
+  --baseline_threshold ${{inputs.baseline_threshold}}
+  --candidate_threshold ${{inputs.candidate_threshold}}
+  --expected_test_sha ${{inputs.expected_test_sha}}
+  --bootstrap ${{inputs.bootstrap}}
+  --seed ${{inputs.seed}}
+inputs:
+  data:
+    type: uri_folder
+    path: azureml:flight-features:1
+  baseline:
+    type: mlflow_model
+    path: azureml:flight-delay-baseline:1
+  candidate:
+    type: mlflow_model
+    path: azureml:flight-delay-gbt:1
+  baseline_threshold: __BASELINE_THRESHOLD__
+  candidate_threshold: __CANDIDATE_THRESHOLD__
+  expected_test_sha: __TEST_SHA__
+  bootstrap: 200
+  seed: 42
+environment: azureml:flight-train-env:1
+identity:
+  type: user_identity
