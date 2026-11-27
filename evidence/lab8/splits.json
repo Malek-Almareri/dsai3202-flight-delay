@@ -1,0 +1,31 @@
+{
+  "train": {
+    "rows": 2167998,
+    "first_date": "2022-01-01",
+    "last_date": "2022-04-30",
+    "delay_rate": 0.20703,
+    "flight_key_sha256": "30bad716f626396a6e2ceed41196cfbe5280e99fa901804a37cc66d0cadfffee"
+  },
+  "validation": {
+    "rows": 589376,
+    "first_date": "2022-05-01",
+    "last_date": "2022-05-31",
+    "delay_rate": 0.21031,
+    "flight_key_sha256": "8ea29b2babebbb015c78cca40fbe415befcadffc2e4b430ea55c02bbdd5a6b00"
+  },
+  "test": {
+    "rows": 581836,
+    "first_date": "2022-06-01",
+    "last_date": "2022-06-30",
+    "delay_rate": 0.23903,
+    "flight_key_sha256": "b487bb703ac87de48b6b1a231fc446236514d575e4703f5e79d9765b57818985"
+  },
+  "deploy": {
+    "rows": 605705,
+    "first_date": "2022-07-01",
+    "last_date": "2022-07-31",
+    "delay_rate": 0.23458,
+    "flight_key_sha256": "74c31354f3a98ef572a003920c1c808537e0fa7f25765b373c55ad1346dea884"
+  },
+  "rule": "utc-day-chronological: train Jan-Apr, validation May, test Jun, deploy Jul 2022 (column data_split)"
+}

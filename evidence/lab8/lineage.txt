@@ -1,0 +1,3 @@
+Data                       Features                                           Feature_set        Commit    Seed
+-------------------------  -------------------------------------------------  -----------------  --------  ------
+azureml:flight-features:1  carrier,origin,dest,dep_hour,day_of_week,distance  flight_features:2  22c8964   42

@@ -3,3 +3,5 @@ work/
 *.zip
 *.csv
 *.parquet
+runs/
+runs/

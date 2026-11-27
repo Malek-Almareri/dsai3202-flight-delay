@@ -1,0 +1,11 @@
+{
+  "name": "flight-features",
+  "path": "abfss://curated@amazonlake60303551.dfs.core.windows.net/flights/combined_flights_2022/v1/lab8_snapshots/10f304d896e5140bbe9b15ac24e955ee62e7854344c65c8dd39b463c4caae217/features/",
+  "tags": {
+    "feature_sets": "flight_features v1 and v2",
+    "rows": "3944915",
+    "sha256": "10f304d896e5140bbe9b15ac24e955ee62e7854344c65c8dd39b463c4caae217",
+    "source": "flights/combined_flights_2022/v1/features_ts/features_ts.parquet"
+  },
+  "version": "1"
+}

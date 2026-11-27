@@ -1,0 +1,57 @@
+
+Baseline and candidate (default settings)
+                        baseline-logreg  gbt-default
+model                            logreg          gbt
+features                     6 features  14 features
+val_pr_auc                       0.3441       0.3701
+val_roc_auc                      0.6615       0.6803
+val_f1                           0.4047       0.4163
+val_noskill_pr_auc               0.2103       0.2103
+val_pr_auc_over_noskill          0.1338       0.1598
+train_pr_auc                     0.3356       0.4692
+fit_seconds                     12.1429      35.2089
+
+Changing C (logistic regression)
+                        baseline-logreg    C-0.1     C-10
+C                                1.0000   0.1000  10.0000
+val_pr_auc                       0.3441   0.3440   0.3441
+val_roc_auc                      0.6615   0.6615   0.6614
+val_f1                           0.4047   0.4047   0.4047
+val_noskill_pr_auc               0.2103   0.2103   0.2103
+val_pr_auc_over_noskill          0.1338   0.1337   0.1338
+train_pr_auc                     0.3356   0.3356   0.3356
+fit_seconds                     12.1429  11.8890  12.1487
+
+Changing max_leaf_nodes (gradient-boosted trees)
+                        leaves-15 gbt-default leaves-63
+max_leaf_nodes            15.0000     31.0000   63.0000
+val_pr_auc                 0.3708      0.3701    0.3655
+val_roc_auc                0.6809      0.6803    0.6781
+val_f1                     0.4167      0.4163    0.4144
+val_noskill_pr_auc         0.2103      0.2103    0.2103
+val_pr_auc_over_noskill    0.1605      0.1598    0.1552
+train_pr_auc               0.4361      0.4692    0.5025
+fit_seconds               31.1590     35.2089   40.2538
+
+Changing min_samples_leaf (gradient-boosted trees)
+                        gbt-default minleaf-200 minleaf-1000
+min_samples_leaf            20.0000    200.0000    1000.0000
+val_pr_auc                   0.3701      0.3704       0.3696
+val_roc_auc                  0.6803      0.6802       0.6803
+val_f1                       0.4163      0.4158       0.4161
+val_noskill_pr_auc           0.2103      0.2103       0.2103
+val_pr_auc_over_noskill      0.1598      0.1601       0.1593
+train_pr_auc                 0.4692      0.4674       0.4677
+fit_seconds                 35.2089     35.6631      35.8542
+
+Validation PR-AUC, best first (model choices use validation only):
+  leaves-15      0.3708   (gbt)
+  minleaf-200    0.3704   (gbt)
+  gbt-default    0.3701   (gbt)
+  minleaf-1000   0.3696   (gbt)
+  leaves-63      0.3655   (gbt)
+  C-10           0.3441   (logreg)
+  baseline-logreg 0.3441   (logreg)
+  C-0.1          0.3440   (logreg)
+
+8 finished runs in flights-phase2. The test split has not been scored.
