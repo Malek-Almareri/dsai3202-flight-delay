@@ -1,0 +1,13 @@
+name: flight-inference
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - azureml-inference-server-http==1.6.1
+      - scikit-learn==1.5.2
+      - pandas==2.2.3
+      - numpy==1.26.4
+      - pyarrow==17.0.0
+      - mlflow-skinny==2.17.2
