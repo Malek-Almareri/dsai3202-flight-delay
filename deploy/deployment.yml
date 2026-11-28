@@ -5,7 +5,7 @@ model: azureml:flight-delay-gbt:__MODEL_VERSION__
 code_configuration:
   code: .
   scoring_script: score.py
-environment: azureml:flight-inference-env:1
+environment: azureml:flight-inference-env:2
 instance_type: Standard_DS2_v2
 instance_count: 1
 environment_variables:

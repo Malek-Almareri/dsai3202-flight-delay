@@ -1,0 +1,30 @@
+{
+ "measured_from": "client VM, in the same region as the endpoint",
+ "warm_up_ms": [
+  70.2,
+  41.4,
+  51.4
+ ],
+ "single_row": {
+  "requests": 200,
+  "failures": 0,
+  "p50_ms": 39.47597549949933,
+  "p95_ms": 45.91789185024026,
+  "p99_ms": 56.63249895987059,
+  "target_p95_ms": 500,
+  "target_met": true
+ },
+ "batch": {
+  "rows_per_request": 500,
+  "requests": 30,
+  "failures": 0,
+  "p50_ms": 57.41420950016618,
+  "p95_ms": 66.05746709969932,
+  "p99_ms": 70.85144442968158,
+  "target_p95_ms": 2000,
+  "rows_per_second": 8572.164254158988,
+  "target_met": true
+ },
+ "total_seconds": 10.1,
+ "passed": true
+}

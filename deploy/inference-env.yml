@@ -1,6 +1,6 @@
 $schema: https://azuremlschemas.azureedge.net/latest/environment.schema.json
 name: flight-inference-env
-version: 1
+version: 2
 image: mcr.microsoft.com/azureml/openmpi4.1.0-ubuntu22.04
 conda_file: inference-conda.yml
 description: Serving environment for flight-delay-gbt. scikit-learn 1.5.2 and pandas 2.2.3 match the training environment.

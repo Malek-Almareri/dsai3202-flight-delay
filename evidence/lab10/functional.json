@@ -1,0 +1,719 @@
+{
+ "endpoint_url": "https://epflights60303551.qatarcentral.inference.ml.azure.com/score",
+ "expected_model": "flight-delay-gbt:1",
+ "models_seen": [
+  "flight-delay-gbt:1"
+ ],
+ "passed": true,
+ "n_cases": 16,
+ "results": [
+  {
+   "case": "valid, 1 row",
+   "expected_status": 200,
+   "status": 200,
+   "passed": true,
+   "seconds": 0.072,
+   "input": {
+    "data": [
+     {
+      "id": "2022-07-29|UA|2337|IAH|PHX|18",
+      "carrier": "UA",
+      "origin": "IAH",
+      "dest": "PHX",
+      "route": "IAH-PHX",
+      "dep_hour": 18,
+      "arr_hour": 18,
+      "day_of_week": 5,
+      "origin_sched_flights_hour": 56,
+      "distance": 1009.0,
+      "sched_elapsed_min": 165.0,
+      "is_weekend": false,
+      "origin_delay_rate_7d": 0.22809506917346578,
+      "carrier_delay_rate_7d": 0.27603996069439896,
+      "route_delay_rate_7d": 0.1951219512195122
+     }
+    ],
+    "rows_sent": 1
+   },
+   "output": {
+    "model": "flight-delay-gbt:1",
+    "threshold": 0.193895,
+    "n": 1,
+    "ids": [
+     "2022-07-29|UA|2337|IAH|PHX|18"
+    ],
+    "probabilities": [
+     0.204807
+    ],
+    "predictions": [
+     1
+    ]
+   }
+  },
+  {
+   "case": "valid, 5 rows",
+   "expected_status": 200,
+   "status": 200,
+   "passed": true,
+   "seconds": 0.039,
+   "input": {
+    "data": [
+     {
+      "id": "2022-07-29|UA|2337|IAH|PHX|18",
+      "carrier": "UA",
+      "origin": "IAH",
+      "dest": "PHX",
+      "route": "IAH-PHX",
+      "dep_hour": 18,
+      "arr_hour": 18,
+      "day_of_week": 5,
+      "origin_sched_flights_hour": 56,
+      "distance": 1009.0,
+      "sched_elapsed_min": 165.0,
+      "is_weekend": false,
+      "origin_delay_rate_7d": 0.22809506917346578,
+      "carrier_delay_rate_7d": 0.27603996069439896,
+      "route_delay_rate_7d": 0.1951219512195122
+     },
+     {
+      "id": "2022-07-14|F9|1771|CVG|MIA|15",
+      "carrier": "F9",
+      "origin": "CVG",
+      "dest": "MIA",
+      "route": "CVG-MIA",
+      "dep_hour": 15,
+      "arr_hour": 17,
+      "day_of_week": 4,
+      "origin_sched_flights_hour": 6,
+      "distance": 948.0,
+      "sched_elapsed_min": 159.0,
+      "is_weekend": false,
+      "origin_delay_rate_7d": 0.17834394904458598,
+      "carrier_delay_rate_7d": 0.2263069139966273,
+      "route_delay_rate_7d": 0.3684210526315789
+     }
+    ],
+    "rows_sent": 5
+   },
+   "output": {
+    "model": "flight-delay-gbt:1",
+    "threshold": 0.193895,
+    "n": 5,
+    "ids": [
+     "2022-07-29|UA|2337|IAH|PHX|18",
+     "2022-07-14|F9|1771|CVG|MIA|15",
+     "2022-07-25|9E|5233|MSP|CVG|13"
+    ],
+    "probabilities": [
+     0.204807,
+     0.450839,
+     0.183718
+    ],
+    "predictions": [
+     1,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "case": "valid, 1000 rows (the maximum)",
+   "expected_status": 200,
+   "status": 200,
+   "passed": true,
+   "seconds": 0.07,
+   "input": {
+    "data": [
+     {
+      "id": "2022-07-29|UA|2337|IAH|PHX|18",
+      "carrier": "UA",
+      "origin": "IAH",
+      "dest": "PHX",
+      "route": "IAH-PHX",
+      "dep_hour": 18,
+      "arr_hour": 18,
+      "day_of_week": 5,
+      "origin_sched_flights_hour": 56,
+      "distance": 1009.0,
+      "sched_elapsed_min": 165.0,
+      "is_weekend": false,
+      "origin_delay_rate_7d": 0.22809506917346578,
+      "carrier_delay_rate_7d": 0.27603996069439896,
+      "route_delay_rate_7d": 0.1951219512195122
+     },
+     {
+      "id": "2022-07-29|UA|2337|IAH|PHX|18",
+      "carrier": "UA",
+      "origin": "IAH",
+      "dest": "PHX",
+      "route": "IAH-PHX",
+      "dep_hour": 18,
+      "arr_hour": 18,
+      "day_of_week": 5,
+      "origin_sched_flights_hour": 56,
+      "distance": 1009.0,
+      "sched_elapsed_min": 165.0,
+      "is_weekend": false,
+      "origin_delay_rate_7d": 0.22809506917346578,
+      "carrier_delay_rate_7d": 0.27603996069439896,
+      "route_delay_rate_7d": 0.1951219512195122
+     }
+    ],
+    "rows_sent": 1000
+   },
+   "output": {
+    "model": "flight-delay-gbt:1",
+    "threshold": 0.193895,
+    "n": 1000,
+    "ids": [
+     "2022-07-29|UA|2337|IAH|PHX|18",
+     "2022-07-29|UA|2337|IAH|PHX|18",
+     "2022-07-29|UA|2337|IAH|PHX|18"
+    ],
+    "probabilities": [
+     0.204807,
+     0.204807,
+     0.204807
+    ],
+    "predictions": [
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "case": "valid, empty history (null rates)",
+   "expected_status": 200,
+   "status": 200,
+   "passed": true,
+   "seconds": 0.04,
+   "input": {
+    "data": [
+     {
+      "id": "2022-07-29|UA|2337|IAH|PHX|18",
+      "carrier": "UA",
+      "origin": "IAH",
+      "dest": "PHX",
+      "route": "IAH-PHX",
+      "dep_hour": 18,
+      "arr_hour": 18,
+      "day_of_week": 5,
+      "origin_sched_flights_hour": 56,
+      "distance": 1009.0,
+      "sched_elapsed_min": 165.0,
+      "is_weekend": false,
+      "origin_delay_rate_7d": null,
+      "carrier_delay_rate_7d": null,
+      "route_delay_rate_7d": null
+     }
+    ],
+    "rows_sent": 1
+   },
+   "output": {
+    "model": "flight-delay-gbt:1",
+    "threshold": 0.193895,
+    "n": 1,
+    "ids": [
+     "2022-07-29|UA|2337|IAH|PHX|18"
+    ],
+    "probabilities": [
+     0.337483
+    ],
+    "predictions": [
+     1
+    ]
+   }
+  },
+  {
+   "case": "valid, carrier never seen in training",
+   "expected_status": 200,
+   "status": 200,
+   "passed": true,
+   "seconds": 0.043,
+   "input": {
+    "data": [
+     {
+      "id": "2022-07-29|UA|2337|IAH|PHX|18",
+      "carrier": "ZZ",
+      "origin": "IAH",
+      "dest": "PHX",
+      "route": "IAH-PHX",
+      "dep_hour": 18,
+      "arr_hour": 18,
+      "day_of_week": 5,
+      "origin_sched_flights_hour": 56,
+      "distance": 1009.0,
+      "sched_elapsed_min": 165.0,
+      "is_weekend": false,
+      "origin_delay_rate_7d": 0.22809506917346578,
+      "carrier_delay_rate_7d": 0.27603996069439896,
+      "route_delay_rate_7d": 0.1951219512195122
+     }
+    ],
+    "rows_sent": 1
+   },
+   "output": {
+    "model": "flight-delay-gbt:1",
+    "threshold": 0.193895,
+    "n": 1,
+    "ids": [
+     "2022-07-29|UA|2337|IAH|PHX|18"
+    ],
+    "probabilities": [
+     0.214137
+    ],
+    "predictions": [
+     1
+    ]
+   }
+  },
+  {
+   "case": "invalid, missing field",
+   "expected_status": 400,
+   "status": 424,
+   "passed": true,
+   "seconds": 0.017,
+   "input": {
+    "data": [
+     {
+      "id": "2022-07-29|UA|2337|IAH|PHX|18",
+      "carrier": "UA",
+      "origin": "IAH",
+      "dest": "PHX",
+      "route": "IAH-PHX",
+      "dep_hour": 18,
+      "arr_hour": 18,
+      "day_of_week": 5,
+      "origin_sched_flights_hour": 56,
+      "sched_elapsed_min": 165.0,
+      "is_weekend": false,
+      "origin_delay_rate_7d": 0.22809506917346578,
+      "carrier_delay_rate_7d": 0.27603996069439896,
+      "route_delay_rate_7d": 0.1951219512195122
+     }
+    ],
+    "rows_sent": 1
+   },
+   "output": {
+    "error": "row 0: missing field distance",
+    "expected_columns": [
+     "carrier",
+     "origin",
+     "dest",
+     "route",
+     "dep_hour",
+     "arr_hour",
+     "day_of_week",
+     "origin_sched_flights_hour",
+     "distance",
+     "sched_elapsed_min",
+     "is_weekend",
+     "origin_delay_rate_7d",
+     "carrier_delay_rate_7d",
+     "route_delay_rate_7d"
+    ]
+   }
+  },
+  {
+   "case": "invalid, text where a number belongs",
+   "expected_status": 400,
+   "status": 424,
+   "passed": true,
+   "seconds": 0.034,
+   "input": {
+    "data": [
+     {
+      "id": "2022-07-29|UA|2337|IAH|PHX|18",
+      "carrier": "UA",
+      "origin": "IAH",
+      "dest": "PHX",
+      "route": "IAH-PHX",
+      "dep_hour": 18,
+      "arr_hour": 18,
+      "day_of_week": 5,
+      "origin_sched_flights_hour": 56,
+      "distance": "far",
+      "sched_elapsed_min": 165.0,
+      "is_weekend": false,
+      "origin_delay_rate_7d": 0.22809506917346578,
+      "carrier_delay_rate_7d": 0.27603996069439896,
+      "route_delay_rate_7d": 0.1951219512195122
+     }
+    ],
+    "rows_sent": 1
+   },
+   "output": {
+    "error": "row 0: distance must be a number from 1.0 to 6000.0, got 'far'",
+    "expected_columns": [
+     "carrier",
+     "origin",
+     "dest",
+     "route",
+     "dep_hour",
+     "arr_hour",
+     "day_of_week",
+     "origin_sched_flights_hour",
+     "distance",
+     "sched_elapsed_min",
+     "is_weekend",
+     "origin_delay_rate_7d",
+     "carrier_delay_rate_7d",
+     "route_delay_rate_7d"
+    ]
+   }
+  },
+  {
+   "case": "invalid, hour out of range",
+   "expected_status": 400,
+   "status": 424,
+   "passed": true,
+   "seconds": 0.015,
+   "input": {
+    "data": [
+     {
+      "id": "2022-07-29|UA|2337|IAH|PHX|18",
+      "carrier": "UA",
+      "origin": "IAH",
+      "dest": "PHX",
+      "route": "IAH-PHX",
+      "dep_hour": 27,
+      "arr_hour": 18,
+      "day_of_week": 5,
+      "origin_sched_flights_hour": 56,
+      "distance": 1009.0,
+      "sched_elapsed_min": 165.0,
+      "is_weekend": false,
+      "origin_delay_rate_7d": 0.22809506917346578,
+      "carrier_delay_rate_7d": 0.27603996069439896,
+      "route_delay_rate_7d": 0.1951219512195122
+     }
+    ],
+    "rows_sent": 1
+   },
+   "output": {
+    "error": "row 0: dep_hour must be a whole number from 0 to 23, got 27",
+    "expected_columns": [
+     "carrier",
+     "origin",
+     "dest",
+     "route",
+     "dep_hour",
+     "arr_hour",
+     "day_of_week",
+     "origin_sched_flights_hour",
+     "distance",
+     "sched_elapsed_min",
+     "is_weekend",
+     "origin_delay_rate_7d",
+     "carrier_delay_rate_7d",
+     "route_delay_rate_7d"
+    ]
+   }
+  },
+  {
+   "case": "invalid, rate above 1",
+   "expected_status": 400,
+   "status": 424,
+   "passed": true,
+   "seconds": 0.019,
+   "input": {
+    "data": [
+     {
+      "id": "2022-07-29|UA|2337|IAH|PHX|18",
+      "carrier": "UA",
+      "origin": "IAH",
+      "dest": "PHX",
+      "route": "IAH-PHX",
+      "dep_hour": 18,
+      "arr_hour": 18,
+      "day_of_week": 5,
+      "origin_sched_flights_hour": 56,
+      "distance": 1009.0,
+      "sched_elapsed_min": 165.0,
+      "is_weekend": false,
+      "origin_delay_rate_7d": 1.5,
+      "carrier_delay_rate_7d": 0.27603996069439896,
+      "route_delay_rate_7d": 0.1951219512195122
+     }
+    ],
+    "rows_sent": 1
+   },
+   "output": {
+    "error": "row 0: origin_delay_rate_7d must be a number from 0 to 1, or null when there is no history, got 1.5",
+    "expected_columns": [
+     "carrier",
+     "origin",
+     "dest",
+     "route",
+     "dep_hour",
+     "arr_hour",
+     "day_of_week",
+     "origin_sched_flights_hour",
+     "distance",
+     "sched_elapsed_min",
+     "is_weekend",
+     "origin_delay_rate_7d",
+     "carrier_delay_rate_7d",
+     "route_delay_rate_7d"
+    ]
+   }
+  },
+  {
+   "case": "invalid, weekend flag as text",
+   "expected_status": 400,
+   "status": 424,
+   "passed": true,
+   "seconds": 0.023,
+   "input": {
+    "data": [
+     {
+      "id": "2022-07-29|UA|2337|IAH|PHX|18",
+      "carrier": "UA",
+      "origin": "IAH",
+      "dest": "PHX",
+      "route": "IAH-PHX",
+      "dep_hour": 18,
+      "arr_hour": 18,
+      "day_of_week": 5,
+      "origin_sched_flights_hour": 56,
+      "distance": 1009.0,
+      "sched_elapsed_min": 165.0,
+      "is_weekend": "yes",
+      "origin_delay_rate_7d": 0.22809506917346578,
+      "carrier_delay_rate_7d": 0.27603996069439896,
+      "route_delay_rate_7d": 0.1951219512195122
+     }
+    ],
+    "rows_sent": 1
+   },
+   "output": {
+    "error": "row 0: is_weekend must be true or false (or 1 or 0), got 'yes'",
+    "expected_columns": [
+     "carrier",
+     "origin",
+     "dest",
+     "route",
+     "dep_hour",
+     "arr_hour",
+     "day_of_week",
+     "origin_sched_flights_hour",
+     "distance",
+     "sched_elapsed_min",
+     "is_weekend",
+     "origin_delay_rate_7d",
+     "carrier_delay_rate_7d",
+     "route_delay_rate_7d"
+    ]
+   }
+  },
+  {
+   "case": "invalid, no 'data' key",
+   "expected_status": 400,
+   "status": 424,
+   "passed": true,
+   "seconds": 0.016,
+   "input": {
+    "rows": []
+   },
+   "output": {
+    "error": "send an object with a list under the key 'data'",
+    "expected_columns": [
+     "carrier",
+     "origin",
+     "dest",
+     "route",
+     "dep_hour",
+     "arr_hour",
+     "day_of_week",
+     "origin_sched_flights_hour",
+     "distance",
+     "sched_elapsed_min",
+     "is_weekend",
+     "origin_delay_rate_7d",
+     "carrier_delay_rate_7d",
+     "route_delay_rate_7d"
+    ]
+   }
+  },
+  {
+   "case": "invalid, empty list",
+   "expected_status": 400,
+   "status": 424,
+   "passed": true,
+   "seconds": 0.016,
+   "input": {
+    "data": [],
+    "rows_sent": 0
+   },
+   "output": {
+    "error": "'data' is empty: send at least one row",
+    "expected_columns": [
+     "carrier",
+     "origin",
+     "dest",
+     "route",
+     "dep_hour",
+     "arr_hour",
+     "day_of_week",
+     "origin_sched_flights_hour",
+     "distance",
+     "sched_elapsed_min",
+     "is_weekend",
+     "origin_delay_rate_7d",
+     "carrier_delay_rate_7d",
+     "route_delay_rate_7d"
+    ]
+   }
+  },
+  {
+   "case": "invalid, 1001 rows",
+   "expected_status": 400,
+   "status": 424,
+   "passed": true,
+   "seconds": 0.027,
+   "input": {
+    "data": [
+     {
+      "id": "2022-07-29|UA|2337|IAH|PHX|18",
+      "carrier": "UA",
+      "origin": "IAH",
+      "dest": "PHX",
+      "route": "IAH-PHX",
+      "dep_hour": 18,
+      "arr_hour": 18,
+      "day_of_week": 5,
+      "origin_sched_flights_hour": 56,
+      "distance": 1009.0,
+      "sched_elapsed_min": 165.0,
+      "is_weekend": false,
+      "origin_delay_rate_7d": 0.22809506917346578,
+      "carrier_delay_rate_7d": 0.27603996069439896,
+      "route_delay_rate_7d": 0.1951219512195122
+     },
+     {
+      "id": "2022-07-29|UA|2337|IAH|PHX|18",
+      "carrier": "UA",
+      "origin": "IAH",
+      "dest": "PHX",
+      "route": "IAH-PHX",
+      "dep_hour": 18,
+      "arr_hour": 18,
+      "day_of_week": 5,
+      "origin_sched_flights_hour": 56,
+      "distance": 1009.0,
+      "sched_elapsed_min": 165.0,
+      "is_weekend": false,
+      "origin_delay_rate_7d": 0.22809506917346578,
+      "carrier_delay_rate_7d": 0.27603996069439896,
+      "route_delay_rate_7d": 0.1951219512195122
+     }
+    ],
+    "rows_sent": 1001
+   },
+   "output": {
+    "error": "too many rows: 1001 (max 1000 per request); split the request",
+    "expected_columns": [
+     "carrier",
+     "origin",
+     "dest",
+     "route",
+     "dep_hour",
+     "arr_hour",
+     "day_of_week",
+     "origin_sched_flights_hour",
+     "distance",
+     "sched_elapsed_min",
+     "is_weekend",
+     "origin_delay_rate_7d",
+     "carrier_delay_rate_7d",
+     "route_delay_rate_7d"
+    ]
+   }
+  },
+  {
+   "case": "invalid, not JSON",
+   "expected_status": 400,
+   "status": 424,
+   "passed": true,
+   "seconds": 0.02,
+   "input": "{oops",
+   "output": {
+    "error": "body is not valid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+    "expected_columns": [
+     "carrier",
+     "origin",
+     "dest",
+     "route",
+     "dep_hour",
+     "arr_hour",
+     "day_of_week",
+     "origin_sched_flights_hour",
+     "distance",
+     "sched_elapsed_min",
+     "is_weekend",
+     "origin_delay_rate_7d",
+     "carrier_delay_rate_7d",
+     "route_delay_rate_7d"
+    ]
+   }
+  },
+  {
+   "case": "invalid, empty body",
+   "expected_status": 400,
+   "status": 424,
+   "passed": true,
+   "seconds": 0.015,
+   "input": "",
+   "output": {
+    "error": "empty body: send {\"data\": [{...}, ...]}",
+    "expected_columns": [
+     "carrier",
+     "origin",
+     "dest",
+     "route",
+     "dep_hour",
+     "arr_hour",
+     "day_of_week",
+     "origin_sched_flights_hour",
+     "distance",
+     "sched_elapsed_min",
+     "is_weekend",
+     "origin_delay_rate_7d",
+     "carrier_delay_rate_7d",
+     "route_delay_rate_7d"
+    ]
+   }
+  },
+  {
+   "case": "invalid, wrong key",
+   "expected_status": 401,
+   "status": 401,
+   "passed": true,
+   "seconds": 0.011,
+   "input": {
+    "data": [
+     {
+      "id": "2022-07-29|UA|2337|IAH|PHX|18",
+      "carrier": "UA",
+      "origin": "IAH",
+      "dest": "PHX",
+      "route": "IAH-PHX",
+      "dep_hour": 18,
+      "arr_hour": 18,
+      "day_of_week": 5,
+      "origin_sched_flights_hour": 56,
+      "distance": 1009.0,
+      "sched_elapsed_min": 165.0,
+      "is_weekend": false,
+      "origin_delay_rate_7d": 0.22809506917346578,
+      "carrier_delay_rate_7d": 0.27603996069439896,
+      "route_delay_rate_7d": 0.1951219512195122
+     }
+    ],
+    "rows_sent": 1
+   },
+   "output": "key_auth_access_denied\nPlease check this guide to understand why this error code might have been returned \nhttps://docs.microsoft.com/en-us/azure/machine-learning/how-to-troubleshoot-online-endpoints#"
+  }
+ ]
+}

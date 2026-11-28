@@ -1,0 +1,3 @@
+single row : p50 39 ms | p95 46 ms (target 500) | failures 0 | met True
+500-row batch: p50 57 ms | p95 66 ms (target 2000) | 8572 rows/s | failures 0 | met True
+warm-up (not counted): [70.2, 41.4, 51.4]

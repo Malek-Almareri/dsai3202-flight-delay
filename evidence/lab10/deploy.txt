@@ -1,0 +1,17 @@
+Class DeploymentTemplateReferenceSchema: This is an experimental class, and may change at any time. Please see https://aka.ms/azuremlexperimental for more information.
+endpoint epflights60303551 | model flight-delay-gbt:1 | decision threshold 0.193895 (from the model's tag)
+endpoint exists
+creating deployment (5 to 15 minutes; the first one builds the image) ...
+Instance type Standard_DS2_v2 may be too small for compute resources. Minimum recommended compute SKU is Standard_DS3_v2 for general purpose endpoints. Learn more about SKUs here: https://learn.microsoft.com/azure/machine-learning/referencemanaged-online-endpoints-vm-sku-list
+Check: endpoint epflights60303551 exists
+............................................................................................................................Name       State
+---------  ---------
+candidate  Succeeded
+{
+  "name": "epflights60303551",
+  "traffic": {
+    "candidate": 100
+  }
+}
+deployment ready after 703 s
+URL: https://epflights60303551.qatarcentral.inference.ml.azure.com/score

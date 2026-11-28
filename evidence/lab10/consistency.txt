@@ -1,0 +1,11 @@
+rows sent            : 500 (fixed, July 2022, matched by id)
+matched by id        : 500 of 500
+model that answered  : flight-delay-gbt:1 (expected flight-delay-gbt:1)
+decision threshold   : 0.193895 on both sides
+largest |difference| : 0.00000050   (tolerance 1e-06)
+labels that agree    : 500 of 500
+                           id  p_local  p_endpoint         diff
+2022-07-15|G7|4380|RIC|EWR|14 0.234851    0.234851 4.988417e-07
+2022-07-14|DL|2668|BDL|MSP|18 0.260863    0.260863 4.981343e-07
+ 2022-07-04|AA|2095|PHL|ORD|8 0.118810    0.118810 4.970509e-07
+RESULT: SAME - the deployment answers as the saved registered model does

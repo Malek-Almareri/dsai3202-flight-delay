@@ -1,0 +1,6 @@
+$schema: https://azuremlschemas.azureedge.net/latest/managedOnlineEndpoint.schema.json
+name: epflights60303551
+auth_mode: key
+description: Flight arrival delay (ArrDel15) scoring, DSAI3202 Phase 2
+tags:
+  project: dsai3202-flight-delay

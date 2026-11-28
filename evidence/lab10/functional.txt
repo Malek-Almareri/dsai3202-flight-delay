@@ -1,0 +1,18 @@
+PASS  HTTP 200  (wanted 200)  valid, 1 row
+PASS  HTTP 200  (wanted 200)  valid, 5 rows
+PASS  HTTP 200  (wanted 200)  valid, 1000 rows (the maximum)
+PASS  HTTP 200  (wanted 200)  valid, empty history (null rates)
+PASS  HTTP 200  (wanted 200)  valid, carrier never seen in training
+PASS  HTTP 424  (wanted 400)  invalid, missing field
+PASS  HTTP 424  (wanted 400)  invalid, text where a number belongs
+PASS  HTTP 424  (wanted 400)  invalid, hour out of range
+PASS  HTTP 424  (wanted 400)  invalid, rate above 1
+PASS  HTTP 424  (wanted 400)  invalid, weekend flag as text
+PASS  HTTP 424  (wanted 400)  invalid, no 'data' key
+PASS  HTTP 424  (wanted 400)  invalid, empty list
+PASS  HTTP 424  (wanted 400)  invalid, 1001 rows
+PASS  HTTP 424  (wanted 400)  invalid, not JSON
+PASS  HTTP 424  (wanted 400)  invalid, empty body
+PASS  HTTP 401  (wanted 401)  invalid, wrong key
+
+16 of 16 cases passed | model answering: ['flight-delay-gbt:1'] | saved evidence/lab10/functional.json

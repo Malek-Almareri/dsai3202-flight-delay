@@ -1,0 +1,12 @@
+{
+ "rows": 500,
+ "matched": 500,
+ "tolerance": 1e-06,
+ "max_abs_diff": 4.988417255658018e-07,
+ "labels_agree": 500,
+ "model_answering": "flight-delay-gbt:1",
+ "expected_model": "flight-delay-gbt:1",
+ "threshold": 0.193895,
+ "saved_model_folder": "work/model_dl/flight-delay-gbt/model",
+ "result": "SAME"
+}

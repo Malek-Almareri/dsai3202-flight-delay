@@ -1,0 +1,15 @@
+$schema: https://azuremlschemas.azureedge.net/latest/managedOnlineDeployment.schema.json
+name: candidate
+endpoint_name: epflights60303551
+model: azureml:flight-delay-gbt:1
+code_configuration:
+  code: .
+  scoring_script: score.py
+environment: azureml:flight-inference-env:2
+instance_type: Standard_DS2_v2
+instance_count: 1
+environment_variables:
+  FLAG_THRESHOLD: "0.193895"
+  MODEL_LABEL: "flight-delay-gbt:1"
+request_settings:
+  request_timeout_ms: 10000

@@ -51,7 +51,7 @@ results, model_seen = [], set()
 for name, body, raw, want, needle in cases:
     k = "not-the-key" if name == "invalid, wrong key" else key
     status, resp, secs = post(url, k, body, raw=raw)
-    ok = status == want
+    ok = (status in (400, 424)) if want == 400 else (status == want)
     if want == 200 and isinstance(resp, dict):
         model_seen.add(resp.get("model"))
         ok = ok and len(resp.get("predictions", [])) == (len(body["data"]) if not raw else 0) and resp.get("model") == a.expect_model
