@@ -79,6 +79,85 @@ python3 tools/flights.py verify                                 # re-downloads a
 * **Contributions:** Malek Al-Mareri: everything in this repository (ingestion, ETL, quality gate, features, documents). 
 * **Reused code:** adapted from the course lab packages: Lab 3 `data.py` → `tools/flights.py`; Lab 4 ADF guide → `adf/`; Lab 5 `01_silver.py` → `databricks/lab5/`; Lab 6 job notebooks → `databricks/lab6/`; Lab 7 `add_event_ts.py` → `tools/build_features.py`. Changes: flight-specific cleaning rules, keys and gate thresholds, and point-in-time history features built with DuckDB.
 
+* # Phase 2: Model, Evaluation and Deployment
+ 
+## 1. Model and evaluation
+ 
+**Hypothesis.** Gradient-boosted trees on 14 schedule and history features improve PR-AUC over a logistic-regression baseline on 6 features by at least 0.05 (supports), less than 0.02 (refutes), in between (partial support).
+ 
+**Models**
+ 
+| | Baseline | Candidate |
+|---|---|---|
+| Algorithm | Logistic regression (C=1.0) | Gradient-boosted trees (max_leaf_nodes=15, learning_rate=0.1, max_iter=200, min_samples_leaf=20) |
+| Features | carrier, origin, dest, dep_hour, day_of_week, distance (6) | The 15 features of `flight_features` v2 minus `month` (14) |
+| Registered as | `flight-delay-baseline:1` | `flight-delay-gbt:1` |
+ 
+`month` is excluded because training covers only Jan-Apr, so later months would be unseen values. Encoders, scalers, imputers and the model are one pipeline fitted on the training split only.
+ 
+**Split (time-based).** Train Jan-Apr 2022 (2,167,998 rows), validation May (589,376), test June (581,836), deploy July (605,705). The job records sizes, date ranges and a SHA-256 of the flight IDs for every split. The test split was never scored before the final evaluation.
+ 
+**Validation comparison (Lab 8, 8 runs, all on validation only)**
+ 
+| Run | Val PR-AUC | Train PR-AUC |
+|---|---|---|
+| No-skill reference (May delay rate) | 0.2103 | |
+| Baseline (C=1) | 0.3441 | 0.3356 |
+| Candidate, leaves-15 (selected) | 0.3708 | 0.4361 |
+| Candidate, leaves-31 (default) | 0.3701 | 0.4692 |
+| Candidate, leaves-63 | 0.3655 | 0.5025 |
+ 
+- C (0.1, 1, 10) and min_samples_leaf (20, 200, 1000) had no measurable effect.
+- More tree complexity widened the train-validation gap (0.065, 0.099, 0.137) without improving validation. The tree settings span 0.005, while baseline to candidate is 0.026.
+- leaves-15 was selected on validation before the test month was scored: highest validation PR-AUC, smallest gap, fastest fit (`evidence/lab8/selection.md`).
+**Final evaluation (Lab 9, run once; plan in `evidence/lab9/evaluation-plan.md`)**
+ 
+| | June (test, decides) | July (later check) |
+|---|---|---|
+| No-skill PR-AUC | 0.2390 | 0.2346 |
+| Baseline PR-AUC | 0.3675 | 0.3427 |
+| Candidate PR-AUC | 0.4022 | 0.3809 |
+| Gain | **+0.0347** | +0.0381 |
+| F1 baseline -> candidate | 0.427 -> 0.443 | 0.417 -> 0.437 |
+ 
+Thresholds come from validation (0.194 for the candidate). At that threshold the candidate catches 65% of late flights with 33.5% precision on June.
+ 
+**Hypothesis outcome: partial support.** The gain of +0.035 is above the refutation line (0.02) and below the support line (0.05). The 95% day-block bootstrap interval is [+0.025, +0.043], which excludes both lines. The interval covers day-to-day sampling in June only, not training randomness or other months. July shows the same gain.
+ 
+**Error slices.** Slice PR-AUCs are compared by relative improvement (candidate / baseline), because absolute values follow each slice's delay rate.
+- Departure hour: the gain is about +8% to +12% in every band, so the larger evening gain is mostly a base-rate effect.
+- Route history: the gain is +10.1% where the 7-day route history is present and +5.5% where it is empty (45,398 flights, 7.8%). This is a correlation: rare routes differ in other ways too.
+- Carriers: the candidate does not help AA, YX or B6 (gains under +0.01) and is worse than the baseline for OO (0.2073 vs 0.2187).
+**Calibration and examples of errors.** TODO: after running `cat evidence/lab9/calibration.csv` and viewing `top_errors.csv`, state whether the mean score tracks the delay rate in each bin, and describe two or three errors (what the model could not know, such as weather or same-day cascades).
+ 
+**Limitations.** January-July 2022 only; no weather; completed flights only (cancelled and diverted excluded); no same-day delay history (it needs exact timestamps and time zones); clock times are local. The comparison changes both the algorithm and the feature set, so the gain cannot be attributed to one of them.
+ 
+## 2. Traceability and deployment
+ 
+- **Data:** asset `flight-features:1`, retained under a folder named by its SHA-256 (`10f304d8...`), verified byte-identical to the Phase 1 output.
+- **Features:** feature set `flight_features:2`; the excluded features are recorded in each run.
+- **Code:** training jobs ran at commit `22c8964`; seed 42.
+- **Runs:** job names are in `evidence/lab8/jobs.txt` and `evidence/lab9/jobs.txt`; lineage is in `evidence/lab8/lineage.txt`.
+- **Registered models:** both carry tags for the training job, commit, data hash, feature list, validation metrics, threshold, `test_scored_at_registration: no` and limitations (`evidence/lab9/model-gbt-v1.json`).
+- **Deployed model:** `flight-delay-gbt:1`, chosen on validation before the test month was scored (`evidence/lab9/deployment-decision.md`).
+- **Endpoint input:** computed features, not raw flights, because three inputs are 7-day history rates. The contract is in `deploy/CONTRACT.md`.
+- **Repeatable setup:** `deploy/deploy.sh`, `endpoint.yml`, `deployment.yml`, `inference-env.yml`, `teardown.sh`. The decision threshold is read from the model's `val_threshold` tag.
+- **Build problem and fix:** the first image build failed because the pin `azureml-inference-server-http==1.6.1` needs Python 3.11, while the image and the training environment use Python 3.10. I removed the pin and rebuilt as environment version 2, which kept the model on the Python it was trained on.
+## 3. Verification and resource use
+ 
+| Check | Result |
+|---|---|
+| Functional tests (valid input, null history, unseen carrier, 1,000-row maximum, invalid inputs, wrong key) | TODO: `evidence/lab10/functional.txt` |
+| Consistency: same 500 July rows through the saved model and the endpoint | TODO: `evidence/lab10/consistency.txt` (target: probabilities within 1e-6, labels identical) |
+| Latency vs plan (single row p95 <= 500 ms; 500 rows p95 <= 2000 ms; zero failures) | TODO: `evidence/lab10/latency.txt` |
+| In-process model time (Lab 9, excludes network) | Baseline p50 4.9 ms, p95 5.2 ms; candidate p50 15.2 ms, p95 16.5 ms |
+ 
+**Cost and cleanup.** One `Standard_DS2_v2` instance, no autoscaling, at about 0.137 USD an hour (about 3.29 USD a day). The endpoint is deleted after each session with `deploy/teardown.sh` and redeployed with `deploy/deploy.sh`; the model, data asset and environment stay registered. No compute is left running (`az ml compute list` prints nothing). TODO: add the exact cost from your own timings.
+ 
+**Optional extension.** `deploy/webapp.py` is a small FastAPI page that calls the endpoint with the key held on the server. It has no password and uses plain HTTP, so port 8080 is opened only during demonstrations.
+ 
+**Secrets.** The endpoint key is never committed or shown in slides.
+
 ## AI use
 
 | Tool | What I asked | What it returned | What I changed |
