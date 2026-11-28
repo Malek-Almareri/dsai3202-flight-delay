@@ -147,9 +147,9 @@ Thresholds come from validation (0.194 for the candidate). At that threshold the
  
 | Check | Result |
 |---|---|
-| Functional tests (valid input, null history, unseen carrier, 1,000-row maximum, invalid inputs, wrong key) | TODO: `evidence/lab10/functional.txt` |
-| Consistency: same 500 July rows through the saved model and the endpoint | TODO: `evidence/lab10/consistency.txt` (target: probabilities within 1e-6, labels identical) |
-| Latency vs plan (single row p95 <= 500 ms; 500 rows p95 <= 2000 ms; zero failures) | TODO: `evidence/lab10/latency.txt` |
+| Functional tests (valid input, null history, unseen carrier, 1,000-row maximum, invalid inputs, wrong key) | 16 of 16 passed. Invalid inputs return HTTP 424: Azure wraps the scoring script's 400 refusal. A wrong key returns 401 (`evidence/lab10/functional.json`). |
+| Consistency: same 500 July rows through the saved model and the endpoint | 500 of 500 matched by id; largest difference 5.0e-07 (tolerance 1e-06); labels identical; threshold 0.193895 on both sides; RESULT: SAME (`evidence/lab10/consistency.txt`) |
+| Latency vs plan (single row p95 <= 500 ms; 500 rows p95 <= 2000 ms; zero failures) | Single row p50 39 ms, p95 46 ms; 500-row batch p50 59 ms, p95 69 ms (about 8,365 rows/s); 0 failures; all targets met, measured from the client VM (`evidence/lab10/latency.txt`) |
 | In-process model time (Lab 9, excludes network) | Baseline p50 4.9 ms, p95 5.2 ms; candidate p50 15.2 ms, p95 16.5 ms |
  
 **Cost and cleanup.** One `Standard_DS2_v2` instance, no autoscaling, at about 0.137 USD an hour (about 3.29 USD a day). The endpoint is deleted after each session with `deploy/teardown.sh` and redeployed with `deploy/deploy.sh`; the model, data asset and environment stay registered. No compute is left running (`az ml compute list` prints nothing). TODO: add the exact cost from your own timings.
